@@ -33,6 +33,7 @@ class Hospital:
         print(f"Total bill is:{self.bill}")
         
 patients=[]
+dis=[]
    
 def add_patient():
     patientid=int(input("Enter the patientid:"))
@@ -43,7 +44,11 @@ def add_patient():
     docterappointed=input("Enter the doctorname:")
     disease=input("Enter the disease:")
     pat=Hospital(patientid,patientname,patientage,dateofjoing,docterappointed,disease)
+    
+     
     patients.append(pat)
+    
+
 
     
 def view_patients():
@@ -74,6 +79,7 @@ def discharge():
     for patient in patients:
         if(patient.patientid==patientid and patient.bill==0):
             patient.dateofdischarge = date.today()
+            dis.append(patientid)
 
             patients.remove(patient)
             print("Date of discharge:", patient.dateofdischarge)
@@ -99,6 +105,10 @@ def paybill():
     if not patients:
         print("Patient not found")
         return
+    for people in dis:
+        if people.patientid == patid:
+            print("Patient has been discharged. Cannot pay bill.")
+            return
     for patient in patients:
         if(patid==patient.patientid):
             patient.billamount()
